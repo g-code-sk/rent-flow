@@ -150,6 +150,21 @@ export const roadmapPhases: RoadmapPhase[] = [
             detail: 'Pre prenajímateľov, ktorým slovenčina nie je prvá.',
             done: false,
          },
+         {
+            title: 'Prihlásenie cez Google a Facebook',
+            detail: 'Účet bez samostatného hesla. E-mail a heslo ostanú.',
+            done: false,
+         },
+         {
+            title: 'Overenie e-mailu',
+            detail: 'Potvrdenie adresy pred tým, než na ňu budeme spoliehať.',
+            done: false,
+         },
+         {
+            title: 'Obnovenie hesla',
+            detail: 'Nové heslo, keď pôvodné prestanete poznať.',
+            done: false,
+         },
       ],
    },
 ]

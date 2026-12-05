@@ -8,7 +8,7 @@ export function PrivacyPage() {
          </p>
          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">Ochrana osobných údajov</h1>
          <p className="mt-3 text-sm leading-relaxed text-stone-600">
-            Tieto informácie popisujú, ako Ostane z nájmu spracúva osobné údaje. Platí pre webovú kalkulačku, prihlásenie na novinky a formulár nápadov.
+            Tieto informácie popisujú, ako Ostane z nájmu spracúva osobné údaje. Platí pre webovú kalkulačku, účet, prihlásenie na novinky a formulár nápadov.
          </p>
          <p className="mt-2 text-xs text-stone-500">Posledná aktualizácia: 4. november 2026</p>
 
@@ -51,6 +51,10 @@ export function PrivacyPage() {
                      server ich neposielame a nikde inde ich neukladáme.
                   </li>
                   <li>
+                     <span className="font-medium text-stone-800">Účet.</span> Pri registrácii uložíme meno, ktoré uvediete (môže to byť prezývka), e-mail a hash hesla.
+                     Jazyk účtu je slovenčina. Účel: prihlásenie a neskôr uloženie výpočtu. Právny základ: plnenie zmluvy podľa čl. 6 ods. 1 písm. b) GDPR.
+                  </li>
+                  <li>
                      <span className="font-medium text-stone-800">Technické údaje.</span> IP adresu do databázy nezapisujeme. Na obmedzenie zneužitia formulárov ju držíme
                      v pamäti procesu najviac 15 minút. Poskytovateľ hostingu môže krátkodobo evidovať spojenia vo vlastných prevádzkových záznamoch.
                   </li>
@@ -63,6 +67,7 @@ export function PrivacyPage() {
             <section>
                <h2 className="text-base font-semibold tracking-tight text-stone-900">Ako dlho ich držíme</h2>
                <ul className="mt-2 list-disc space-y-2 pl-5">
+                  <li>Údaje účtu držíme, kým účet nezrušíte alebo kým nepožiadate o vymazanie.</li>
                   <li>E-mail na novinky držíme, kým súhlas neodvoláte alebo kým rozosielanie noviniek neskončí. Potom ho vymažeme.</li>
                   <li>Nápad držíme, kým ho použijeme pri plánovaní alebo kým požiadate o výmaz, najdlhšie 24 mesiacov.</li>
                   <li>Koncept kalkulačky v prehliadači vyprší po jednej hodine. Môžete ho vymazať aj vymazaním údajov webu v prehliadači.</li>
@@ -123,8 +128,9 @@ export function PrivacyPage() {
             <section>
                <h2 className="text-base font-semibold tracking-tight text-stone-900">Súbory cookie</h2>
                <p className="mt-2">
-                  Ostane z nájmu neukladá súbory cookie, nespúšťa analytiku a nepoužíva reklamné značky. Koncept kalkulačky je v lokálnom úložisku prehliadača, nie v
-                  cookie.
+                  Po registrácii alebo prihlásení uložíme jeden relačný súbor cookie. Je <span className="font-medium text-stone-800">HttpOnly</span>, takže ho JavaScript
+                  na stránke neprečíta. Slúži len na to, aby server vedel, že ste prihlásený. Analytické ani reklamné súbory cookie nepoužívame. Koncept kalkulačky je v
+                  lokálnom úložisku prehliadača, nie v cookie.
                </p>
             </section>
          </div>

@@ -8,6 +8,7 @@ const mainDefault = 'mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 py-10 sm
 
 export function AppLayout() {
    const isHome = Boolean(useMatch({ path: '/', end: true }))
+   const isRegister = Boolean(useMatch({ path: '/registracia', end: true }))
 
    return (
       <div className="relative min-h-svh overflow-hidden bg-stone-200/70 text-stone-800">
@@ -31,7 +32,17 @@ export function AppLayout() {
 
                   <AppMainNav />
 
-                  <AppApiStatus />
+                  <div className="flex items-center gap-2 sm:gap-3">
+                     {!isRegister && (
+                        <NavLink
+                           to="/registracia"
+                           className="rounded-xl bg-teal-900 px-3 py-1.5 text-sm font-semibold text-white shadow-md shadow-teal-950/20 transition hover:bg-teal-800"
+                        >
+                           Vytvoriť účet
+                        </NavLink>
+                     )}
+                     <AppApiStatus />
+                  </div>
                </div>
             </header>
 

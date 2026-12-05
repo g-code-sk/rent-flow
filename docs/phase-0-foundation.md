@@ -17,12 +17,12 @@ A boring, maintainable full-stack baseline so feature work in Phase 1 is mostly 
 - [x] PostgreSQL running locally (no Docker; see root README)
 - [ ] Docker Compose
 - [x] Migrations tool chosen and first migration (waitlist and feedback)
-- [ ] Users table
+- [x] Users table
 - [x] Express app: health check, error handler, consistent error shape
 - [ ] Request logging
 - [x] React SPA: Vite, router, layout shell, Slovak UI
 - [x] Zod schemas on the API (engagement)
-- [ ] Shared Zod schemas for auth
+- [x] Shared Zod schemas for auth
 - [ ] CI: install, lint, typecheck, test (empty or smoke)
 - [x] Env documented (`.env.example`)
 
@@ -40,18 +40,20 @@ Ostane z nájmu/   Express + TS (backend root)
 
 ## Auth (MVP choice)
 
-Pick one and stick to it for Phase 1:
+Decided: [better-auth](./adr/0001-better-auth.md) with the Prisma adapter, email and password, and an `HttpOnly` session cookie. Not a hand-rolled session table and not JWT.
 
-| Option                        | Pros                                               |
-| ----------------------------- | -------------------------------------------------- |
-| Session cookie + server store | Familiar from Laravel; simple SPA with credentials |
-| JWT access + httpOnly refresh | Stateless API; slightly more moving parts          |
+Open registration is not gated by the waitlist. `locale` defaults to `sk`.
 
-Requirements:
+Deferred (see [Phase 5](./phase-5-nice-to-haves.md)):
 
-- Register / login / logout
-- `GET /api/me` for SPA bootstrap
-- Password hashing (argon2 or bcrypt)
+- Google and Facebook OAuth
+- Email verification
+- Password reset
+
+Still to build on top of this choice:
+
+- Login / logout pages and header session state
+- `GET /api/auth/get-session` for SPA bootstrap (better-auth), not a separate `GET /api/me`
 
 ## Database
 

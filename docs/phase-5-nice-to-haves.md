@@ -44,7 +44,9 @@ Only pursue items here when users or metrics justify them. **Not** part of long-
 
 ### Platform
 
-- OAuth (Google/Apple)
+- Google and Facebook OAuth
+- Email verification
+- Password reset
 - Team access (property manager firm) - B2B tier
 
 ## Selection criteria

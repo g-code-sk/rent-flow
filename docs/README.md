@@ -29,13 +29,13 @@ Documentation for building **Ostane z nájmu**: a SPA for **Slovak private landl
 
 ## Cross-cutting references
 
-- [guidelines.md](./guidelines.md) - file naming, Express 5 errors, validation
+- [CODING_STANDARDS.md](../CODING_STANDARDS.md) - file naming, early return, Express 5 errors, validation
 - [domain-slovak-rental.md](./domain-slovak-rental.md) - assumptions, categories, legal disclaimers
 - [data-model.md](./data-model.md) - entities shared by calculator and ledger
 
 ## Definition of “MVP shipped”
 
-**Status:** not shipped. Phase 0 and Phase 1 are in progress. There is no account, no PDF export, and no production deploy.
+**Status:** not shipped. Phase 0 and Phase 1 are in progress. Registration exists; saving a scenario, PDF export, and a production deploy do not.
 
 Phase 0 + Phase 1 complete:
 
