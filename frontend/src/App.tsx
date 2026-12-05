@@ -6,6 +6,7 @@ import { MethodologyPage } from '@/pages/MethodologyPage'
 import { PlanPage } from '@/pages/PlanPage'
 import { PrivacyPage } from '@/pages/PrivacyPage'
 import { RegisterPage } from '@/pages/RegisterPage'
+import { SignInPage } from '@/pages/SignInPage'
 
 function App() {
    return (
@@ -18,6 +19,7 @@ function App() {
                <Route path="metodika" element={<MethodologyPage />} />
                <Route path="ochrana-udajov" element={<PrivacyPage />} />
                <Route path="registracia" element={<RegisterPage />} />
+               <Route path="prihlasenie" element={<SignInPage />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
          </Routes>

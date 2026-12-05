@@ -2,7 +2,14 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { prisma } from "./lib/prisma.js";
-import { duplicateEmailMessage, getRegisterErrorCode, registerSchema } from "./schemas/authSchemas.js";
+import {
+   duplicateEmailMessage,
+   getRegisterErrorCode,
+   getSignInErrorCode,
+   invalidInputMessage,
+   registerSchema,
+   signInSchema,
+} from "./schemas/authSchemas.js";
 
 const secret = process.env.BETTER_AUTH_SECRET;
 
@@ -62,8 +69,27 @@ export const auth = betterAuth({
    },
    hooks: {
       before: createAuthMiddleware(async (ctx) => {
-         if (ctx.path !== "/sign-up/email") {
+         if (ctx.path !== "/sign-in/email" && ctx.path !== "/sign-up/email") {
             return;
+         }
+
+         if (ctx.path === "/sign-in/email") {
+            const body = ctx.body as { email?: unknown; password?: unknown } | undefined;
+            const parsed = signInSchema.safeParse({
+               email: body?.email,
+               password: body?.password,
+            });
+
+            if (parsed.success) {
+               return;
+            }
+
+            const issue = parsed.error.issues[0];
+            const field = issue?.path[0];
+            throw APIError.from("BAD_REQUEST", {
+               message: issue?.message ?? invalidInputMessage,
+               code: getSignInErrorCode(field, field === "password" ? body?.password : body?.email),
+            });
          }
 
          const body = ctx.body as { name?: unknown; email?: unknown; password?: unknown } | undefined;

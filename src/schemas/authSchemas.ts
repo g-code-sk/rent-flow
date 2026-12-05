@@ -7,6 +7,9 @@ export const nameRequiredMessage = "Zadajte meno.";
 export const nameTooLongMessage = "Meno môže mať najviac 80 znakov.";
 export const passwordTooLongMessage = "Heslo môže mať najviac 128 znakov.";
 export const invalidInputMessage = "Neplatné údaje.";
+export const invalidCredentialsMessage = "Nesprávny e-mail alebo heslo.";
+export const registerFailedMessage = "Registrácia sa nepodarila. Skúste to znova.";
+export const signInFailedMessage = "Prihlásenie sa nepodarilo. Skúste to znova.";
 
 const specialCharacter = /[^\p{L}\p{N}]/u;
 
@@ -22,12 +25,26 @@ export const registerSchema = z.object({
 
 export type RegisterBody = z.infer<typeof registerSchema>;
 
-type RegisterField = "name" | "email" | "password";
+export const signInSchema = z.object({
+   email: z.string().trim().toLowerCase().pipe(z.email(invalidEmailMessage)),
+   password: z
+      .string()
+      .min(8, passwordMessage)
+      .max(128, passwordTooLongMessage)
+      .regex(specialCharacter, passwordMessage),
+});
 
-const authErrors: Record<string, { message: string; field?: RegisterField }> = {
+export type SignInBody = z.infer<typeof signInSchema>;
+
+type AuthField = "name" | "email" | "password";
+
+const authErrors: Record<string, { message: string; field?: AuthField }> = {
    USER_ALREADY_EXISTS: { message: duplicateEmailMessage, field: "email" },
    USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: { message: duplicateEmailMessage, field: "email" },
    INVALID_EMAIL: { message: invalidEmailMessage, field: "email" },
+   INVALID_EMAIL_OR_PASSWORD: { message: invalidCredentialsMessage },
+   USER_NOT_FOUND: { message: invalidCredentialsMessage },
+   CREDENTIAL_ACCOUNT_NOT_FOUND: { message: invalidCredentialsMessage },
    INVALID_PASSWORD: { message: passwordMessage, field: "password" },
    PASSWORD_TOO_SHORT: { message: passwordMessage, field: "password" },
    PASSWORD_TOO_LONG: { message: passwordTooLongMessage, field: "password" },
@@ -46,9 +63,16 @@ const slovakMessages = new Set<string>([
    nameTooLongMessage,
    passwordTooLongMessage,
    invalidInputMessage,
+   invalidCredentialsMessage,
+   registerFailedMessage,
+   signInFailedMessage,
 ]);
 
-export function getAuthErrorMessage(code: string | undefined, message: string | undefined): string {
+export function getAuthErrorMessage(
+   code: string | undefined,
+   message: string | undefined,
+   fallback = registerFailedMessage,
+): string {
    if (message && slovakMessages.has(message)) {
       return message;
    }
@@ -62,15 +86,25 @@ export function getAuthErrorMessage(code: string | undefined, message: string | 
       return message;
    }
 
-   return "Registrácia sa nepodarila. Skúste to znova.";
+   return fallback;
 }
 
-export function getRegisterFieldForAuthErrorCode(code: string | undefined): RegisterField | undefined {
+export function getAuthErrorField(code: string | undefined): AuthField | undefined {
    if (!code) {
       return undefined;
    }
 
    return authErrors[code]?.field;
+}
+
+function getPasswordErrorCode(value: unknown): string {
+   if (typeof value === "string" && value.length > 128) {
+      return "PASSWORD_TOO_LONG";
+   }
+   if (typeof value !== "string" || value.length < 8) {
+      return "PASSWORD_TOO_SHORT";
+   }
+   return "PASSWORD_MISSING_SPECIAL_CHARACTER";
 }
 
 export function getRegisterErrorCode(field: PropertyKey | undefined, value: unknown): string {
@@ -79,17 +113,23 @@ export function getRegisterErrorCode(field: PropertyKey | undefined, value: unkn
    }
 
    if (field === "password") {
-      if (typeof value === "string" && value.length > 128) {
-         return "PASSWORD_TOO_LONG";
-      }
-      if (typeof value !== "string" || value.length < 8) {
-         return "PASSWORD_TOO_SHORT";
-      }
-      return "PASSWORD_MISSING_SPECIAL_CHARACTER";
+      return getPasswordErrorCode(value);
    }
 
    if (field === "name") {
       return typeof value === "string" && value.trim().length > 80 ? "NAME_TOO_LONG" : "NAME_REQUIRED";
+   }
+
+   return "VALIDATION_ERROR";
+}
+
+export function getSignInErrorCode(field: PropertyKey | undefined, value: unknown): string {
+   if (field === "email") {
+      return "INVALID_EMAIL";
+   }
+
+   if (field === "password") {
+      return getPasswordErrorCode(value);
    }
 
    return "VALIDATION_ERROR";

@@ -4,8 +4,8 @@
 
 **Blocked by:** 01: User registration end-to-end and better-auth setup
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `/prihlasenie` renders a Slovak sign-in form with email and password fields and a link to `/registracia`
-- [ ] Submitting valid credentials sets the `HttpOnly` session cookie and redirects the User to `/`
-- [ ] Submitting invalid credentials or malformed input displays a Slovak error message without leaking whether the email exists
+- [x] `/prihlasenie` renders a Slovak sign-in form with email and password fields and a link to `/registracia`
+- [x] Submitting valid credentials sets the `HttpOnly` session cookie and redirects the User to `/`
+- [x] Submitting invalid credentials or malformed input displays a Slovak error message without leaking whether the email exists

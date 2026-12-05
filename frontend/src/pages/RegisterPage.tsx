@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { getAuthErrorMessage, getRegisterFieldForAuthErrorCode, registerSchema } from '@schemas/authSchemas'
+import { getAuthErrorField, getAuthErrorMessage, registerSchema } from '@schemas/authSchemas'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { FormProvider } from '@/components/ui/Form'
@@ -43,7 +43,7 @@ export function RegisterPage() {
 
       const code = result.error.code
       const message = getAuthErrorMessage(code, result.error.message)
-      const field = getRegisterFieldForAuthErrorCode(code)
+      const field = getAuthErrorField(code)
 
       if (field) {
          form.setServerErrors({ [field]: message })
