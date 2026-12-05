@@ -11,7 +11,7 @@ Living document. **Validate with a daňový poradca** before treating outputs as
 ## Core user questions
 
 1. **Cash:** How much money is left each month after rent and real costs?
-2. **Tax:** What is taxable income under flat-rate vs actual expenses?
+2. **Tax:** What is taxable income under actual expenses (skutočné výdavky)?
 3. **Year-end:** What numbers and documents does my accountant need for DPFO?
 
 ## Tax logic (product responsibilities)
@@ -20,7 +20,6 @@ Implement as **pure functions** + **versioned rules** (e.g. `sk-rental-2025.1`):
 
 | Concept                               | Product behavior                                                                     |
 | ------------------------------------- | ------------------------------------------------------------------------------------ |
-| Flat-rate expenses (paušálne výdavky) | Toggle; apply percentage/caps from rule module for the selected year                 |
 | Actual expenses (skutočné výdavky)    | Sum eligible expense lines by category                                               |
 | Income                                | Rent received (gross); handle vacancy as assumption in calculator, actuals in ledger |
 | Non-deductible costs                  | Track for cashflow but exclude from tax base (e.g. principal loan repayments)        |
@@ -55,7 +54,6 @@ Each category maps to: **deductible under actual method** (yes/no/partial) per r
 
 ## Open questions (resolve before Phase 1 coding)
 
-- [ ] Default method in UI: flat-rate or actual (recommend: show both side-by-side)
 - [ ] Mortgage: model interest-only for tax vs full installment for cashflow
 - [ ] Co-ownership: defer to Phase 5 unless MVP users need it
 

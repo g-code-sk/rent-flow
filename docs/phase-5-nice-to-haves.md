@@ -25,6 +25,7 @@ Only pursue items here when users or metrics justify them. **Not** part of long-
 
 ### Advanced tax
 
+- Flat-rate expenses (paušálne výdavky) comparison (only if expanding beyond § 6 ods. 3 passive rental to živnosť / business-like rental)
 - Depreciation schedules where applicable to user type
 - Quarterly advance tax estimates + payment tracking
 - Health/social insurance guidance for edge cases (business-like rental)
@@ -43,7 +44,9 @@ Only pursue items here when users or metrics justify them. **Not** part of long-
 
 ### Platform
 
-- OAuth (Google/Apple)
+- Google and Facebook OAuth
+- Email verification
+- Password reset
 - Team access (property manager firm) - B2B tier
 
 ## Selection criteria

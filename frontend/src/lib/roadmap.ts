@@ -37,11 +37,6 @@ export const roadmapPhases: RoadmapPhase[] = [
             done: true,
          },
          {
-            title: 'Paušál vs. skutočné výdavky',
-            detail: 'Porovnanie oboch metód na rovnakých číslach.',
-            done: false,
-         },
-         {
             title: 'Účet a uložený scenár',
             detail: 'Prihlásenie a jeden uložený prípad, ktorý nezmizne s prehliadačom.',
             done: false,
@@ -146,8 +141,28 @@ export const roadmapPhases: RoadmapPhase[] = [
             done: false,
          },
          {
+            title: 'Paušál vs. skutočné výdavky',
+            detail: 'Len ak sa aplikácia rozšíri aj na prenájom na živnosť (nie pasívny prenájom bytu).',
+            done: false,
+         },
+         {
             title: 'Anglické rozhranie',
             detail: 'Pre prenajímateľov, ktorým slovenčina nie je prvá.',
+            done: false,
+         },
+         {
+            title: 'Prihlásenie cez Google a Facebook',
+            detail: 'Účet bez samostatného hesla. E-mail a heslo ostanú.',
+            done: false,
+         },
+         {
+            title: 'Overenie e-mailu',
+            detail: 'Potvrdenie adresy pred tým, než na ňu budeme spoliehať.',
+            done: false,
+         },
+         {
+            title: 'Obnovenie hesla',
+            detail: 'Nové heslo, keď pôvodné prestanete poznať.',
             done: false,
          },
       ],

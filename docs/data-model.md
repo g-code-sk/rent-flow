@@ -6,9 +6,12 @@ Calculator and ledger share one model so Phase 1 does not get thrown away in Pha
 
 ### User
 
-- id, email, password hash (or OAuth later)
+- id, name, email
 - locale (default `sk`)
-- created_at
+- created_at, updated_at
+- password hash lives on the linked credential account, not on the user row
+
+Identity, sessions, and accounts are owned by [better-auth](./adr/0001-better-auth.md). Google/Facebook sign-in, email verification, and password reset are not part of this model yet.
 
 ### Property (Phase 1 minimal, Phase 2 full)
 
@@ -72,7 +75,7 @@ All `rules` loaded by `rule_version` + `tax_year`.
 
 ## API shape (REST, indicative)
 
-- `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`
+- `POST /api/auth/sign-up/email` (better-auth). Sign-in, sign-out, and the current session use the same `/api/auth` handler. See [ADR 0001](./adr/0001-better-auth.md).
 - `GET/POST /api/properties`
 - `GET/POST /api/properties/:id/scenarios`
 - `POST /api/calculate` (stateless OK for anonymous; optional save if authed)

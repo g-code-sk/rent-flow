@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useMatch } from 'react-router-dom'
-import { AppApiStatus } from '@/components/layout/AppApiStatus'
 import { AppFooter } from '@/components/layout/AppFooter'
+import { AppHeaderSession } from '@/components/layout/AppHeaderSession'
 import { AppMainNav } from '@/components/layout/AppMainNav'
 
 const mainHome = 'mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-12 sm:px-8 sm:py-16 lg:py-20'
@@ -31,7 +31,9 @@ export function AppLayout() {
 
                   <AppMainNav />
 
-                  <AppApiStatus />
+                  <div className="flex items-center gap-2 sm:gap-3">
+                     <AppHeaderSession />
+                  </div>
                </div>
             </header>
 

@@ -7,9 +7,15 @@ description: Create a git commit from the current working tree using this repo's
 
 Commit only when the user asks. Do not push unless they ask.
 
+## Protected branches
+
+Do **not** commit on `develop`, `master`, or `main` unless the user **explicitly** asks to commit on that branch (e.g. “commit on develop”).
+
+After `git status`, read the current branch name. If it is one of those branches and the user did not clearly allow it, **stop** — do not stage or commit. Tell the user which branch you are on and that they should switch to a feature branch (or explicitly confirm a commit on the protected branch).
+
 ## Steps
 
-1. In parallel: `git status`, `git diff`, `git log --oneline -15`.
+1. In parallel: `git status`, `git diff`, `git log --oneline -15`. Apply [Protected branches](#protected-branches) before continuing.
 2. Stage the files that belong in this commit. Do not add secrets (`.env`, credentials) or unrelated untracked files (for example `.cursor/` unless the user asked).
 3. Try to make as few commits as possible but still separate if needed.
 4. If there is nothing to commit, stop. Do not create an empty commit.
