@@ -32,7 +32,6 @@ At year-end, produce a **trustworthy package** for DPFO preparation: totals, met
    - Základ dane
    - Odhad dane (sadzba z rule module)
    - Nákladový vs daňový “čistý” prehľad
-- [ ] Compare flat vs actual if user wants decision support (read-only second column)
 
 ### 3. Checklist engine
 

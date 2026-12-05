@@ -13,7 +13,7 @@ Anonymous users can calculate; registered users can **save one property scenario
 ## User stories
 
 1. As a landlord, I enter monthly rent and recurring costs and see **cashflow** (mesiac / rok).
-2. I compare **paušálne vs skutočné výdavky** and see estimated tax and **net after tax**.
+2. I see deductible **skutočné výdavky**, estimated tax, and **net after tax**.
 3. I adjust rent, vacancy, or a major cost and see instant updated results.
 4. I create an account and save my scenario as “Aktuálny nájomník”.
 5. I export a summary for myself or my accountant (PDF or print).
@@ -23,7 +23,7 @@ Anonymous users can calculate; registered users can **save one property scenario
 ### 1. Tax rule module (backend-first)
 
 - [ ] Package `packages/shared` or `packages/tax-sk`: `getRules(year, version)`
-- [ ] Unit tests for flat vs actual on fixed fixtures
+- [ ] Unit tests for actual expenses on fixed fixtures
 - [ ] `POST /api/calculate` - accepts property assumptions + lines, returns breakdown
 - [ ] Response includes `rule_version`, `tax_year`, `method`
 
@@ -39,7 +39,7 @@ Steps (can be one page with sections):
 | Náklady (mesačné)                 | Správca, poistenie, energie (ak platím ja), iné            |
 | Náklady (ročné → mesačný priemer) | Daň z nehnuteľností, opravy rezerva, …                     |
 | Úver (cashflow)                   | Mesačná splátka split: úrok vs istina (istina nie do dane) |
-| Daň                               | Rok, metóda výdavkov (prepínač + porovnanie)               |
+| Daň                               | Daňový rok, oslobodenie a sadzba dane                      |
 
 Outputs:
 
@@ -48,8 +48,7 @@ Outputs:
 - [x] **Čistý zisk po dani** (highlight)
 - [x] Instant recalc as inputs change
 - [ ] Mesačný / ročný hrubý príjem adjusted for a vacancy assumption (vacancy exists only as a catalog reserve line)
-- [ ] Základ dane + odhad dane per method, from a versioned rule module
-- [ ] Side-by-side ak obe metódy
+- [ ] Základ dane + odhad dane from a versioned rule module
 
 ### 3. Sensitivity / “what-if”
 

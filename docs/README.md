@@ -39,7 +39,7 @@ Documentation for building **Ostane z nájmu**: a SPA for **Slovak private landl
 
 Phase 0 + Phase 1 complete:
 
-- SK-localized long-term rent calculator (flat-rate vs actual expenses)
+- SK-localized long-term rent calculator (actual expenses)
 - Optional account: save one property scenario
 - PDF/print export with disclaimer + rule version
 - Deployed API + web
