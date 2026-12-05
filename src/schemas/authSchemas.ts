@@ -10,6 +10,7 @@ export const invalidInputMessage = "Neplatné údaje.";
 export const invalidCredentialsMessage = "Nesprávny e-mail alebo heslo.";
 export const registerFailedMessage = "Registrácia sa nepodarila. Skúste to znova.";
 export const signInFailedMessage = "Prihlásenie sa nepodarilo. Skúste to znova.";
+export const signOutFailedMessage = "Odhlásenie sa nepodarilo. Skúste to znova.";
 
 const specialCharacter = /[^\p{L}\p{N}]/u;
 
@@ -66,6 +67,7 @@ const slovakMessages = new Set<string>([
    invalidCredentialsMessage,
    registerFailedMessage,
    signInFailedMessage,
+   signOutFailedMessage,
 ]);
 
 export function getAuthErrorMessage(

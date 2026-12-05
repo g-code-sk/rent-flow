@@ -4,9 +4,9 @@
 
 **Blocked by:** 01: User registration end-to-end and better-auth setup, 02: User sign-in
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] App startup fetches the active session and keeps auth state synchronized across sign-in, registration, and sign-out
-- [ ] Header displays `"Prihlásiť sa"` for a Visitor and the User's `name` (never `email`) plus `"Odhlásiť sa"` for a signed-in User
-- [ ] Clicking `"Odhlásiť sa"` invalidates the session on the backend, updates the UI to Visitor state, and redirects to `/`
-- [ ] Visiting `/prihlasenie` or `/registracia` while already signed in redirects to `/`
+- [x] App startup fetches the active session and keeps auth state synchronized across sign-in, registration, and sign-out
+- [x] Header displays `"Prihlásiť sa"` for a Visitor and the User's `name` (never `email`) plus `"Odhlásiť sa"` for a signed-in User
+- [x] Clicking `"Odhlásiť sa"` invalidates the session on the backend, updates the UI to Visitor state, and redirects to `/`
+- [x] Visiting `/prihlasenie` or `/registracia` while already signed in redirects to `/`
