@@ -13,12 +13,15 @@ Calculator and ledger share one model so Phase 1 does not get thrown away in Pha
 
 Identity, sessions, and accounts are owned by [better-auth](./adr/0001-better-auth.md). Google/Facebook sign-in, email verification, and password reset are not part of this model yet.
 
-### Property (Phase 1 minimal, Phase 2 full)
+### Property
 
-- id, user_id
-- label (e.g. “Byt Bratislava”)
-- address optional for MVP
-- default lease hints: monthly_rent, currency (EUR)
+A User can keep more than one Property. Phase 1 stores the name used to group saved Scenarios. Address and default lease hints stay Phase 2.
+
+- id, user_id, name
+- name is unique per user (`user_id`, `name`), for example “Bratislava – Ružinov”
+- created_at, updated_at (`updated_at` moves forward when a Scenario is saved, so the most recently used Property is first)
+- address optional later
+- default lease hints later: monthly_rent, currency (EUR)
 
 ### TaxProfile
 
@@ -29,8 +32,14 @@ Identity, sessions, and accounts are owned by [better-auth](./adr/0001-better-au
 
 ### Scenario (Phase 1 - saved calculator state)
 
-- id, property_id, name
-- snapshot JSON: lines + assumptions (vacancy_rate, etc.)
+- id, property_id (required), name
+- deleting a Property deletes its Scenarios
+- snapshot JSON, validated on write, contains only:
+  - `schemaVersion`
+  - `formValues` (includes `rentMonthly` and expense inputs)
+  - `formYearlyCounts`
+  - `activeExpenseIds`
+- snapshot does not store UI toggles or cached calculator outputs
 - created_at, updated_at
 
 ### IncomeLine
@@ -76,8 +85,9 @@ All `rules` loaded by `rule_version` + `tax_year`.
 ## API shape (REST, indicative)
 
 - `POST /api/auth/sign-up/email` (better-auth). Sign-in, sign-out, and the current session use the same `/api/auth` handler. See [ADR 0001](./adr/0001-better-auth.md).
-- `GET/POST /api/properties`
-- `GET/POST /api/properties/:id/scenarios`
+- `GET /api/properties` — signed-in User’s Properties, most recently used first
+- `POST /api/scenarios` — save a Scenario under a new `propertyName` or an existing `propertyId`
+- Later: `GET/POST /api/properties/:id/scenarios` for loading and editing saved Scenarios
 - `POST /api/calculate` (stateless OK for anonymous; optional save if authed)
 - Phase 2: `GET/POST /api/properties/:id/income`, `.../expenses`
 - Phase 3: `GET /api/properties/:id/reports/:year`

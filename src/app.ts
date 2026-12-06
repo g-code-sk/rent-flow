@@ -3,6 +3,7 @@ import express from "express";
 import { auth } from "./auth.js";
 import { sendError, sendOk } from "./http/apiResponse.js";
 import { engagementRouter } from "./routes/engagementRoutes.js";
+import { propertyRouter } from "./routes/propertyRoutes.js";
 
 const frontendOrigin =
    process.env.CORS_ORIGIN && process.env.CORS_ORIGIN !== "*" ? process.env.CORS_ORIGIN : "http://localhost:5173";
@@ -38,6 +39,7 @@ export function createApp() {
    });
 
    app.use("/api", engagementRouter);
+   app.use("/api", propertyRouter);
 
    app.use((_req, res) => {
       sendError(res, 404, "not_found", "Nenájdené.");

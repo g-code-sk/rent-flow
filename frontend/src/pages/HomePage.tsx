@@ -20,7 +20,7 @@ export function HomePage() {
                <Button size="lg" to="/kalkulacka" className="w-full text-center sm:w-auto">
                   Spočítať príjem
                </Button>
-               <p className="text-sm text-stone-500">Ukážková kalkulačka · zatiaľ bez uloženia</p>
+               <p className="text-sm text-stone-500">Ukážková kalkulačka · scenár sa dá uložiť po prihlásení</p>
             </div>
 
             <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-stone-600 lg:justify-start">

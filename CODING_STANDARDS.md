@@ -11,8 +11,11 @@ Tabs only show the basename. Suffix the **role** of the file so `engagement.ts` 
 | HTTP routes             | `*Routes.ts`  | `engagementRoutes.ts`  |
 | Zod bodies              | `*Schemas.ts` | `engagementSchemas.ts` |
 | Persistence / use-cases | `*Service.ts` | `waitlistService.ts`   |
+| React component         | `Component.tsx` | `SaveScenarioButton.tsx` |
 
 Keep names like `rateLimit.ts`, `validate.ts`, `honeypot.ts` when the name already is the role. Shared JSON envelope helpers live in `apiResponse.ts`.
+
+One exported React component per file. Name the file after that component (`SaveScenarioButton.tsx` exports `SaveScenarioButton`). A second component, such as a dialog the button opens, gets its own file.
 
 ## Function names
 
@@ -29,6 +32,23 @@ Pure helpers and use-cases that **derive, look up, build, or transform** data sh
 Avoid names like `messageForAuthError` or `registerErrorCode` (noun-first, no verb): prefer `getAuthErrorMessage`, `getRegisterErrorCode`.
 
 Keep existing exceptions: React hooks `use*`, event handlers `on*` / `handle*`, middleware and factories named for their role (`validate`, `rateLimit`, `sendOk`).
+
+## Closed string sets
+
+Do not repeat a mode, status, or other closed set as a bare string. Define one `as const` object and derive the type from it. Compare and assign through the object.
+
+```ts
+const PROPERTY_MODE = {
+   existing: 'existing',
+   new: 'new',
+} as const
+
+type PropertyMode = (typeof PROPERTY_MODE)[keyof typeof PROPERTY_MODE]
+
+const [mode, setMode] = useState<PropertyMode>(PROPERTY_MODE.new)
+```
+
+A string that appears once (a label, a route path, a placeholder) can stay inline. When the same value is a branch in more than one place, name it.
 
 ## Control flow (early return)
 

@@ -43,15 +43,19 @@ export function FeedbackForm({ onClose }: FeedbackFormProps) {
                <TextArea name="body" rows={4} maxLength={5000} />
             </label>
 
-            <label className="block text-sm font-medium text-stone-700">
-               E-mail <span className="font-normal text-stone-500">(voliteľné)</span>
-               <Input variant="field" type="email" name="email" autoComplete="email" />
-            </label>
+            <Input
+               label={
+                  <>
+                     E-mail <span className="font-normal text-stone-500">(voliteľné)</span>
+                  </>
+               }
+               variant="field"
+               type="email"
+               name="email"
+               autoComplete="email"
+            />
 
-            <label className="sr-only">
-               Web
-               <Input type="text" name="website" tabIndex={-1} autoComplete="off" />
-            </label>
+            <Input label="Web" labelClassName="sr-only" type="text" name="website" tabIndex={-1} autoComplete="off" />
 
             {error ? <p className="text-sm text-rose-800">{error}</p> : null}
 

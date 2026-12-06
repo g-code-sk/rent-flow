@@ -20,9 +20,9 @@ Replace the landlord’s spreadsheet for the tax year: record **rent received** 
 
 ### 1. Property model (full)
 
-- [ ] Edit property label, optional address
+- [ ] Edit property name, optional address
 - [ ] Default monthly rent for quick “mark rent received” action
-- [ ] **Multi-property** (same user) - enable if users ask; otherwise defer
+- [x] Several named properties per user (calculator scenarios; ledger entries per property are still this phase)
 
 ### 2. Income CRUD
 

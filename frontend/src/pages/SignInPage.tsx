@@ -60,15 +60,8 @@ export function SignInPage() {
 
          <Card as="form" className="mt-8 grid gap-4" onSubmit={onSubmit}>
             <FormProvider form={form}>
-               <label className="block text-sm font-medium text-stone-700">
-                  E-mail
-                  <Input variant="field" type="email" name="email" autoComplete="email" />
-               </label>
-
-               <label className="block text-sm font-medium text-stone-700">
-                  Heslo
-                  <Input variant="field" type="password" name="password" autoComplete="current-password" />
-               </label>
+               <Input label="E-mail" variant="field" type="email" name="email" autoComplete="email" />
+               <Input label="Heslo" variant="field" type="password" name="password" autoComplete="current-password" />
 
                {error ? <p className="text-sm text-rose-800">{error}</p> : null}
 

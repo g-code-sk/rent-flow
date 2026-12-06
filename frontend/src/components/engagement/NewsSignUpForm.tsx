@@ -30,15 +30,8 @@ export function NewsSignUpForm({ onClose }: NewsSignUpFormProps) {
    return (
       <FormProvider form={form}>
          <form className="mt-4 grid gap-4" onSubmit={onSubmit}>
-            <label className="block text-sm font-medium text-stone-700">
-               E-mail
-               <Input variant="field" type="email" name="email" autoComplete="email" />
-            </label>
-
-            <label className="sr-only">
-               Web
-               <Input type="text" name="website" tabIndex={-1} autoComplete="off" />
-            </label>
+            <Input label="E-mail" variant="field" type="email" name="email" autoComplete="email" />
+            <Input label="Web" labelClassName="sr-only" type="text" name="website" tabIndex={-1} autoComplete="off" />
 
             <Checkbox name="consent">
                <span>

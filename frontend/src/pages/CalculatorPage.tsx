@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CalculatorSummary } from '@/components/calculator/CalculatorSummary'
+import { SaveScenarioButton } from '@/components/calculator/SaveScenarioButton'
 import { NewsSignUpCard } from '@/components/engagement/NewsSignUpCard'
 import { ExpenseCatalogRow } from '@/components/calculator/ExpenseCatalogRow'
 import { ExpenseLineItem } from '@/components/calculator/ExpenseLineItem'
@@ -14,6 +15,7 @@ export function CalculatorPage() {
    const {
       formValues,
       formYearlyCounts,
+      activeExpenseIds,
       taxDetailsOpen,
       hasStarted,
       activeExpenses,
@@ -41,6 +43,7 @@ export function CalculatorPage() {
                      Vymazať a začať znova
                   </TextButton>
                ) : null}
+               <SaveScenarioButton formValues={formValues} formYearlyCounts={formYearlyCounts} activeExpenseIds={activeExpenseIds} />
             </div>
             <p className="mt-1.5 text-xs text-stone-500">Ukážkové čísla - ilustrácia</p>
          </div>

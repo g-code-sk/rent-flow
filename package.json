@@ -12,6 +12,7 @@
       "build": "prisma generate && tsc",
       "start": "node dist/index.js",
       "typecheck": "tsc --noEmit",
+      "test": "node --env-file=.env --import tsx --test test/*.test.ts",
       "db:migrate": "prisma migrate dev",
       "db:deploy": "prisma migrate deploy",
       "db:studio": "prisma studio",

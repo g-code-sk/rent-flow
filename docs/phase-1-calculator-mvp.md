@@ -8,14 +8,14 @@
 
 Answer: _“Koľko mi reálne ostane z prenájmu po nákladoch a dani?”_ - without requiring a spreadsheet.
 
-Anonymous users can calculate; registered users can **save one property scenario** and export PDF.
+Anonymous users can calculate; registered users can **save scenarios under one or more named properties** and export PDF.
 
 ## User stories
 
 1. As a landlord, I enter monthly rent and recurring costs and see **cashflow** (mesiac / rok).
 2. I see deductible **skutočné výdavky**, estimated tax, and **net after tax**.
 3. I adjust rent, vacancy, or a major cost and see instant updated results.
-4. I create an account and save my scenario as “Aktuálny nájomník”.
+4. I create an account and save the current inputs as a named Scenario under a new or existing Property.
 5. I export a summary for myself or my accountant (PDF or print).
 
 ## Build order
@@ -58,8 +58,8 @@ Outputs:
 ### 4. Auth + save scenario
 
 - [x] Browser draft of the calculator (local, short-lived, not an account)
-- [ ] One `Property` auto-created or explicit “Moja nehnuteľnosť”
-- [ ] CRUD `Scenario` (name + JSON snapshot)
+- [x] Named `Property` (`name`, unique per user; a user can keep several) and save a `Scenario` (name + input snapshot) under a new or existing property
+- [ ] Update, rename, delete, and load a `Scenario`
 - [ ] Load scenario back into wizard
 
 ### 5. Export
@@ -82,7 +82,7 @@ Outputs:
 ## Non-goals (Phase 1)
 
 - Expense receipt upload
-- Multiple properties
+- Ledger across multiple properties (named properties for saved scenarios are in scope)
 - Ledger / historical months
 - DPFO form generation
 - Airbnb, VAT, s.r.o.

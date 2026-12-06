@@ -14,18 +14,16 @@ type NumberFieldProps = {
 
 export function NumberField({ label, value, onChange, min = 0, max, step = 1, placeholder, emptyWhenZero }: NumberFieldProps) {
    return (
-      <label className="block">
-         <span className="text-sm font-medium text-stone-700">{label}</span>
-         <Input
-            variant="field"
-            type="number"
-            min={min}
-            max={max}
-            step={step}
-            placeholder={placeholder}
-            value={emptyWhenZero && value === 0 ? '' : value}
-            onChange={e => onChange(parseAmount(e.target.value))}
-         />
-      </label>
+      <Input
+         label={label}
+         variant="field"
+         type="number"
+         min={min}
+         max={max}
+         step={step}
+         placeholder={placeholder}
+         value={emptyWhenZero && value === 0 ? '' : value}
+         onChange={e => onChange(parseAmount(e.target.value))}
+      />
    )
 }

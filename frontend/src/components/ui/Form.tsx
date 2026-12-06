@@ -11,10 +11,14 @@ export function useFormContext() {
    return useContext(FormContext)
 }
 
-export function FieldError({ message }: { message: string | undefined }) {
+export function FieldError({ id, message }: { id?: string; message: string | undefined }) {
    if (!message) {
       return null
    }
 
-   return <p className="mt-1 basis-full text-xs text-rose-800">{message}</p>
+   return (
+      <p id={id} className="mt-1 basis-full text-xs text-rose-800">
+         {message}
+      </p>
+   )
 }

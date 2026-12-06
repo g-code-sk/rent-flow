@@ -8,8 +8,8 @@ Documentation for building **Ostane z nájmu**: a SPA for **Slovak private landl
 | ----------------------------------------- | ----------------------------------------- |
 | Private individual landlords (FO)         | Živnostník / s.r.o. portfolio tooling     |
 | Long-term leases (monthly rent)           | Airbnb / Booking / short-term             |
-| Calculator + save scenario                | Full electronic filing to Finančná správa |
-| One property per user (expand in Phase 2) | VAT-heavy workflows                       |
+| Calculator + saved scenarios              | Full electronic filing to Finančná správa |
+| Several named properties per user         | VAT-heavy workflows                       |
 | Slovak UI first                           | Bank API integrations                     |
 
 **Tech stack:** Express, React, TypeScript, PostgreSQL (SPA + REST API).
@@ -40,7 +40,7 @@ Documentation for building **Ostane z nájmu**: a SPA for **Slovak private landl
 Phase 0 + Phase 1 complete:
 
 - SK-localized long-term rent calculator (actual expenses)
-- Optional account: save one property scenario
+- Optional account: save calculator scenarios under named properties
 - PDF/print export with disclaimer + rule version
 - Deployed API + web
 

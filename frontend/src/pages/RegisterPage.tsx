@@ -61,23 +61,9 @@ export function RegisterPage() {
 
          <Card as="form" className="mt-8 grid gap-4" onSubmit={onSubmit}>
             <FormProvider form={form}>
-               <label className="block text-sm font-medium text-stone-700">
-                  Meno
-                  <span id="name-hint" className="mt-1 block text-xs font-normal leading-relaxed text-stone-500">
-                     Nemusí to byť celé meno. Môže to byť prezývka.
-                  </span>
-                  <Input variant="field" type="text" name="name" autoComplete="nickname" aria-describedby="name-hint" />
-               </label>
-
-               <label className="block text-sm font-medium text-stone-700">
-                  E-mail
-                  <Input variant="field" type="email" name="email" autoComplete="email" />
-               </label>
-
-               <label className="block text-sm font-medium text-stone-700">
-                  Heslo
-                  <Input variant="field" type="password" name="password" autoComplete="new-password" />
-               </label>
+               <Input label="Meno" variant="field" type="text" name="name" autoComplete="nickname" hint="Nemusí to byť celé meno. Môže to byť prezývka." />
+               <Input label="E-mail" variant="field" type="email" name="email" autoComplete="email" />
+               <Input label="Heslo" variant="field" type="password" name="password" autoComplete="new-password" />
 
                {error ? <p className="text-sm text-rose-800">{error}</p> : null}
 

@@ -36,6 +36,7 @@ model User {
   updatedAt     DateTime  @updatedAt @map("updated_at")
   sessions      Session[]
   accounts      Account[]
+  properties    Property[]
 
   @@map("users")
 }
@@ -73,6 +74,32 @@ model Account {
 
   @@index([userId])
   @@map("accounts")
+}
+
+model Property {
+  id        String     @id @default(uuid())
+  userId    String     @map("user_id")
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+  scenarios Scenario[]
+
+  @@unique([userId, name])
+  @@map("properties")
+}
+
+model Scenario {
+  id         String   @id @default(uuid())
+  propertyId String   @map("property_id")
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  name       String
+  snapshot   Json
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([propertyId])
+  @@map("scenarios")
 }
 
 model Verification {

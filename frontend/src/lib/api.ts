@@ -12,6 +12,20 @@ function isApiResponse<T>(value: unknown): value is ApiResponse<T> {
    return typeof value === 'object' && value !== null && 'ok' in value && typeof (value as { ok: unknown }).ok === 'boolean'
 }
 
+export async function fetchAsJson<T>(url: string): Promise<ApiResponse<T>> {
+   try {
+      const response = await fetch(url)
+      const json: unknown = await response.json()
+      if (isApiResponse<T>(json)) {
+         return json
+      }
+   } catch {
+      // Network or non-JSON body
+   }
+
+   return { ok: false, error: { code: 'internal_error', message: 'Niečo sa pokazilo.' } }
+}
+
 export async function postJson<T>(url: string, body: unknown): Promise<ApiResponse<T>> {
    try {
       const response = await fetch(url, {
