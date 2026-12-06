@@ -11,29 +11,29 @@ type FeedbackFormProps = {
    onClose: () => void
 }
 
+const privacyLinkClassName = 'font-medium text-teal-900 underline decoration-teal-900/30 underline-offset-2 hover:decoration-teal-900'
+
 export function FeedbackForm({ onClose }: FeedbackFormProps) {
    const form = useZodForm(feedbackSchema, { body: '', email: '', website: '' })
-   const { isSubmitting, isSubmitted, error, onSubmit } = useFormSubmit(form, '/api/feedback')
-
    const email = typeof form.values.email === 'string' ? form.values.email.trim() : ''
-
-   if (isSubmitted) {
-      return (
-         <p className="mt-4 text-sm leading-relaxed text-stone-600">
+   const { isSubmitting, onSubmit } = useFormSubmit(form, '/api/feedback', {
+      onSuccess: onClose,
+      successMessage: (
+         <>
             Ďakujeme. Prečítame si to.
             {email ? (
                <>
                   {' '}
                   Odhlásiť e-mail môžete na stránke{' '}
-                  <Link to="/ochrana-udajov" className="text-teal-900 underline decoration-teal-900/30 underline-offset-2 hover:decoration-teal-900" onClick={onClose}>
+                  <Link to="/ochrana-udajov" className={privacyLinkClassName}>
                      ochrany údajov
                   </Link>
                   .
                </>
             ) : null}
-         </p>
-      )
-   }
+         </>
+      ),
+   })
 
    return (
       <FormProvider form={form}>
@@ -56,8 +56,6 @@ export function FeedbackForm({ onClose }: FeedbackFormProps) {
             />
 
             <Input label="Web" labelClassName="sr-only" type="text" name="website" tabIndex={-1} autoComplete="off" />
-
-            {error ? <p className="text-sm text-rose-800">{error}</p> : null}
 
             <Button type="submit" disabled={isSubmitting || !form.isValid}>
                {isSubmitting ? 'Odosielam…' : 'Poslať nápad'}

@@ -8,12 +8,12 @@ import { Input } from '@/components/ui/Input'
 import { PageEyebrow } from '@/components/ui/PageEyebrow'
 import { useZodForm } from '@/hooks/useZodForm'
 import { authClient } from '@/lib/authClient'
+import { notify } from '@/lib/notify'
 
 export function RegisterPage() {
    const navigate = useNavigate()
    const form = useZodForm(registerSchema, { name: '', email: '', password: '' })
    const [isSubmitting, setIsSubmitting] = useState(false)
-   const [error, setError] = useState<string | undefined>()
 
    async function onSubmit(event: FormEvent<HTMLFormElement>) {
       event.preventDefault()
@@ -26,7 +26,6 @@ export function RegisterPage() {
       }
 
       setIsSubmitting(true)
-      setError(undefined)
 
       const result = await authClient.signUp.email({
          name: parsed.data.name,
@@ -50,7 +49,7 @@ export function RegisterPage() {
          return
       }
 
-      setError(message)
+      notify.error(message)
    }
 
    return (
@@ -64,8 +63,6 @@ export function RegisterPage() {
                <Input label="Meno" variant="field" type="text" name="name" autoComplete="nickname" hint="Nemusí to byť celé meno. Môže to byť prezývka." />
                <Input label="E-mail" variant="field" type="email" name="email" autoComplete="email" />
                <Input label="Heslo" variant="field" type="password" name="password" autoComplete="new-password" />
-
-               {error ? <p className="text-sm text-rose-800">{error}</p> : null}
 
                <Button type="submit" disabled={isSubmitting || !form.isValid}>
                   {isSubmitting ? 'Vytváram účet…' : 'Vytvoriť účet'}

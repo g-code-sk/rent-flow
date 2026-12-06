@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { GuestRoute } from '@/components/auth/GuestRoute'
 import { AppLayout } from '@/components/layout/AppLayout'
+import { Notifications } from '@/components/ui/Notifications'
 import { CalculatorPage } from '@/pages/CalculatorPage'
 import { HomePage } from '@/pages/HomePage'
 import { MethodologyPage } from '@/pages/MethodologyPage'
@@ -26,6 +27,7 @@ function App() {
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
          </Routes>
+         <Notifications />
       </BrowserRouter>
    )
 }

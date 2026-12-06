@@ -8,12 +8,12 @@ import { Input } from '@/components/ui/Input'
 import { PageEyebrow } from '@/components/ui/PageEyebrow'
 import { useZodForm } from '@/hooks/useZodForm'
 import { authClient } from '@/lib/authClient'
+import { notify } from '@/lib/notify'
 
 export function SignInPage() {
    const navigate = useNavigate()
    const form = useZodForm(signInSchema, { email: '', password: '' })
    const [isSubmitting, setIsSubmitting] = useState(false)
-   const [error, setError] = useState<string | undefined>()
 
    async function onSubmit(event: FormEvent<HTMLFormElement>) {
       event.preventDefault()
@@ -26,7 +26,6 @@ export function SignInPage() {
       }
 
       setIsSubmitting(true)
-      setError(undefined)
 
       const result = await authClient.signIn.email({
          email: parsed.data.email,
@@ -49,7 +48,7 @@ export function SignInPage() {
          return
       }
 
-      setError(message)
+      notify.error(message)
    }
 
    return (
@@ -62,8 +61,6 @@ export function SignInPage() {
             <FormProvider form={form}>
                <Input label="E-mail" variant="field" type="email" name="email" autoComplete="email" />
                <Input label="Heslo" variant="field" type="password" name="password" autoComplete="current-password" />
-
-               {error ? <p className="text-sm text-rose-800">{error}</p> : null}
 
                <Button type="submit" disabled={isSubmitting || !form.isValid}>
                   {isSubmitting ? 'Prihlasujem…' : 'Prihlásiť sa'}

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { saveScenarioSchema, scenarioSchemaVersion } from '@schemas/scenarioSchemas'
 import { Dialog } from '@/components/ui/Dialog'
 import { Input } from '@/components/ui/Input'
@@ -6,6 +6,7 @@ import { Radio } from '@/components/ui/Radio'
 import { Select } from '@/components/ui/Select'
 import { Button } from '@/components/ui/Button'
 import { getFieldErrorMessage, fetchAsJson, postJson, readFieldErrors } from '@/lib/api'
+import { notify } from '@/lib/notify'
 import type { FormValues, FormYearlyCounts } from '@/lib/calculator'
 
 const propertyNamePlaceholder = 'napr. Bratislava – Ružinov'
@@ -37,10 +38,9 @@ type SaveScenarioDialogProps = {
    formYearlyCounts: FormYearlyCounts
    activeExpenseIds: string[]
    onClose: () => void
-   onSaved: (message: ReactNode) => void
 }
 
-export function SaveScenarioDialog({ open, formValues, formYearlyCounts, activeExpenseIds, onClose, onSaved }: SaveScenarioDialogProps) {
+export function SaveScenarioDialog({ open, formValues, formYearlyCounts, activeExpenseIds, onClose }: SaveScenarioDialogProps) {
    const [properties, setProperties] = useState<PropertySummary[]>([])
    const [mode, setMode] = useState<PropertyMode>(PROPERTY_MODE.new)
    const [propertyId, setPropertyId] = useState('')
@@ -48,7 +48,6 @@ export function SaveScenarioDialog({ open, formValues, formYearlyCounts, activeE
    const [scenarioName, setScenarioName] = useState(defaultScenarioName)
    const [isLoading, setIsLoading] = useState(false)
    const [isSaving, setIsSaving] = useState(false)
-   const [error, setError] = useState<string | undefined>()
    const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
 
    useEffect(() => {
@@ -59,7 +58,6 @@ export function SaveScenarioDialog({ open, formValues, formYearlyCounts, activeE
       let cancelled = false
       setScenarioName(defaultScenarioName)
       setPropertyName('')
-      setError(undefined)
       setFieldErrors({})
       setIsLoading(true)
 
@@ -76,7 +74,7 @@ export function SaveScenarioDialog({ open, formValues, formYearlyCounts, activeE
             setProperties([])
             setMode(PROPERTY_MODE.new)
             setPropertyId('')
-            setError(result.error.message)
+            notify.error(result.error.message)
             return
          }
 
@@ -103,7 +101,6 @@ export function SaveScenarioDialog({ open, formValues, formYearlyCounts, activeE
 
    async function onSubmit(event: FormEvent<HTMLFormElement>) {
       event.preventDefault()
-      setError(undefined)
 
       const body =
          mode === PROPERTY_MODE.new
@@ -133,7 +130,7 @@ export function SaveScenarioDialog({ open, formValues, formYearlyCounts, activeE
          const errors = readFieldErrors(parsed.error.flatten())
          setFieldErrors(errors)
          if (Object.keys(errors).length === 0) {
-            setError('Neplatné údaje.')
+            notify.error('Neplatné údaje.')
          }
          return
       }
@@ -149,15 +146,16 @@ export function SaveScenarioDialog({ open, formValues, formYearlyCounts, activeE
             setFieldErrors({ propertyName: propertyNameError })
             return
          }
-         setError(result.error.message)
+         notify.error(result.error.message)
          return
       }
 
-      onSaved(
+      notify.success(
          <>
             Scenár <strong>{result.data.scenario.name}</strong> je uložený pre nehnuteľnosť <strong>{result.data.property.name}</strong>.
          </>,
       )
+      onClose()
    }
 
    return (
@@ -212,12 +210,6 @@ export function SaveScenarioDialog({ open, formValues, formYearlyCounts, activeE
                   hint={scenarioNameHint}
                />
             </fieldset>
-
-            {error ? (
-               <p className="text-sm text-rose-800" role="alert">
-                  {error}
-               </p>
-            ) : null}
 
             <Button type="submit" disabled={isLoading || isSaving}>
                {isSaving ? 'Ukladám…' : 'Uložiť'}

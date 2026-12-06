@@ -11,21 +11,22 @@ type NewsSignUpFormProps = {
    onClose: () => void
 }
 
+const privacyLinkClassName = 'font-medium text-teal-900 underline decoration-teal-900/30 underline-offset-2 hover:decoration-teal-900'
+
 export function NewsSignUpForm({ onClose }: NewsSignUpFormProps) {
    const form = useZodForm(waitlistSchema, { email: '', consent: false, website: '' })
-   const { isSubmitting, isSubmitted, error, onSubmit } = useFormSubmit(form, '/api/waitlist')
-
-   if (isSubmitted) {
-      return (
-         <p className="mt-4 text-sm leading-relaxed text-stone-600">
+   const { isSubmitting, onSubmit } = useFormSubmit(form, '/api/waitlist', {
+      onSuccess: onClose,
+      successMessage: (
+         <>
             E-mail máme. Ozveme sa, keď pribudne niečo nové - bez spamu. Odhlásiť sa môžete na stránke{' '}
-            <Link to="/ochrana-udajov" className="text-teal-900 underline decoration-teal-900/30 underline-offset-2 hover:decoration-teal-900" onClick={onClose}>
+            <Link to="/ochrana-udajov" className={privacyLinkClassName}>
                ochrany údajov
             </Link>
             .
-         </p>
-      )
-   }
+         </>
+      ),
+   })
 
    return (
       <FormProvider form={form}>
@@ -41,8 +42,6 @@ export function NewsSignUpForm({ onClose }: NewsSignUpFormProps) {
                   </Link>
                </span>
             </Checkbox>
-
-            {error ? <p className="text-sm text-rose-800">{error}</p> : null}
 
             <Button type="submit" disabled={isSubmitting || !form.isValid}>
                {isSubmitting ? 'Odosielam…' : 'Novinky e-mailom'}
