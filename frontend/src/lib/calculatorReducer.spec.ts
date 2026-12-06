@@ -1,4 +1,5 @@
-import { calculatorReducer, type CalculatorState } from './calculatorReducer'
+import { calculatorReducer } from './calculator/calculatorReducer'
+import type { CalculatorState } from './calculator/calculatorTypes'
 
 const loadedScenario = {
    id: 'scenario-1',

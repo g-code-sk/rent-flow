@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { scenarioSnapshotSchema, type ScenarioSnapshot } from '@schemas/scenarioSchemas'
 import { Dialog } from '@/components/ui/Dialog'
 import { fetchAsJson } from '@/lib/api'
-import type { LoadedScenario } from '@/lib/calculatorReducer'
+import type { LoadedScenario } from '@/lib/calculator/calculatorTypes'
 import { notify } from '@/lib/notify'
 
 type ListedScenario = {
@@ -83,9 +83,7 @@ export function MyScenariosDialog({ open, loadedScenarioId, onClose, onLoad }: M
       <Dialog open={open} title="Moje scenáre" onClose={onClose}>
          {isLoading ? <p className="mt-4 text-sm text-stone-500">Načítavam…</p> : null}
          {!isLoading && loadError ? <p className="mt-4 text-sm text-stone-600">{loadError}</p> : null}
-         {!isLoading && !loadError && properties.length === 0 ? (
-            <p className="mt-4 text-sm text-stone-600">Zatiaľ nemáte uložené scenáre.</p>
-         ) : null}
+         {!isLoading && !loadError && properties.length === 0 ? <p className="mt-4 text-sm text-stone-600">Zatiaľ nemáte uložené scenáre.</p> : null}
          {!isLoading && !loadError && properties.length > 0 ? (
             <div className="mt-4 max-h-[60vh] space-y-4 overflow-y-auto">
                {properties.map(property => (

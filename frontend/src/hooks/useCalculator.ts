@@ -1,26 +1,17 @@
-import { calculatorReducer, createInitialCalculatorState, type LoadedScenario } from '@/lib/calculatorReducer'
-import type { ScenarioSnapshotInputs } from '@/lib/loadScenarioSnapshot'
-import { clearCalculatorDraft, saveCalculatorDraft } from '@/lib/calculatorDraft'
+import { calculatorReducer, createInitialCalculatorState } from '@/lib/calculator/calculatorReducer'
+import type { CalculatorStateLocalStorage, LoadedScenario, ScenarioSnapshotInputs } from '@/lib/calculator/calculatorTypes'
 import { expenses } from '@/lib/expenses'
-import { useEffect, useReducer, useRef } from 'react'
-
-const DRAFT_SAVE_DELAY_MS = 3000
+import { useReducer } from 'react'
 
 export function useCalculator() {
    const [state, dispatch] = useReducer(calculatorReducer, expenses, createInitialCalculatorState)
-   const { formValues, formYearlyCounts, activeExpenseIds, taxDetailsOpen, loadedScenario } = state
+   const { formValues, formYearlyCounts, activeExpenseIds, taxDetailsOpen, currentScenario: loadedScenario } = state
 
    const hasStarted = formValues.rentMonthly > 0 || activeExpenseIds.length > 0
-
-   const saveTimeoutRef = useRef<number | null>(null)
-   const latestStateRef = useRef({
-      formValues,
-      formYearlyCounts,
-      activeExpenseIds,
-      taxDetailsOpen,
-      hasStarted,
-   })
-   latestStateRef.current = { formValues, formYearlyCounts, activeExpenseIds, taxDetailsOpen, hasStarted }
+   const catalogExpenses = expenses.filter(expense => !activeExpenseIds.includes(expense.id))
+   const activeExpenses = activeExpenseIds
+      .map(id => expenses.find(expense => expense.id === id))
+      .filter((expense): expense is (typeof expenses)[number] => Boolean(expense))
 
    function setFormStateValue(id: string, value: number) {
       dispatch({ type: 'setValue', id, value })
@@ -42,92 +33,21 @@ export function useCalculator() {
       dispatch({ type: 'loadDemo' })
    }
 
+   function loadFromLocalStorage(state: CalculatorStateLocalStorage | null) {
+      dispatch({ type: 'loadFromLocalStorage', state })
+   }
+
    function loadScenario(snapshot: ScenarioSnapshotInputs, scenario: LoadedScenario) {
       dispatch({ type: 'loadScenario', snapshot, scenario })
    }
 
    function resetCalculator() {
-      if (saveTimeoutRef.current != null) {
-         window.clearTimeout(saveTimeoutRef.current)
-         saveTimeoutRef.current = null
-      }
-      clearCalculatorDraft()
       dispatch({ type: 'reset' })
    }
 
    function setTaxDetailsOpen(open: boolean) {
       dispatch({ type: 'setTaxDetailsOpen', open })
    }
-
-   function flushDraftSave() {
-      if (saveTimeoutRef.current != null) {
-         window.clearTimeout(saveTimeoutRef.current)
-         saveTimeoutRef.current = null
-      }
-
-      const current = latestStateRef.current
-      if (current.hasStarted) {
-         saveCalculatorDraft({
-            formValues: current.formValues,
-            formYearlyCounts: current.formYearlyCounts,
-            activeExpenseIds: current.activeExpenseIds,
-            taxDetailsOpen: current.taxDetailsOpen,
-         })
-         return
-      }
-
-      clearCalculatorDraft()
-   }
-
-   useEffect(() => {
-      if (!hasStarted) {
-         if (saveTimeoutRef.current != null) {
-            window.clearTimeout(saveTimeoutRef.current)
-            saveTimeoutRef.current = null
-         }
-         clearCalculatorDraft()
-         return
-      }
-
-      saveTimeoutRef.current = window.setTimeout(() => {
-         saveCalculatorDraft({
-            formValues,
-            formYearlyCounts,
-            activeExpenseIds,
-            taxDetailsOpen,
-         })
-         saveTimeoutRef.current = null
-      }, DRAFT_SAVE_DELAY_MS)
-
-      return () => {
-         if (saveTimeoutRef.current != null) {
-            window.clearTimeout(saveTimeoutRef.current)
-            saveTimeoutRef.current = null
-         }
-      }
-   }, [formValues, formYearlyCounts, activeExpenseIds, taxDetailsOpen, hasStarted])
-
-   useEffect(() => {
-      function onVisibilityChange() {
-         if (document.visibilityState === 'hidden') {
-            flushDraftSave()
-         }
-      }
-
-      document.addEventListener('visibilitychange', onVisibilityChange)
-      window.addEventListener('pagehide', flushDraftSave)
-
-      return () => {
-         document.removeEventListener('visibilitychange', onVisibilityChange)
-         window.removeEventListener('pagehide', flushDraftSave)
-         flushDraftSave()
-      }
-   }, [])
-
-   const activeExpenses = activeExpenseIds
-      .map(id => expenses.find(expense => expense.id === id))
-      .filter((expense): expense is (typeof expenses)[number] => Boolean(expense))
-   const catalogExpenses = expenses.filter(expense => !activeExpenseIds.includes(expense.id))
 
    return {
       formValues,
@@ -143,6 +63,7 @@ export function useCalculator() {
       addExpense,
       removeExpense,
       loadDemo,
+      loadFromLocalStorage,
       loadScenario,
       resetCalculator,
       setTaxDetailsOpen,

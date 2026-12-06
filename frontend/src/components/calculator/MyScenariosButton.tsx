@@ -2,8 +2,7 @@ import { useState } from 'react'
 import { MyScenariosDialog } from '@/components/calculator/MyScenariosDialog'
 import { TextButton } from '@/components/ui/TextButton'
 import { authClient } from '@/lib/authClient'
-import type { LoadedScenario } from '@/lib/calculatorReducer'
-import type { ScenarioSnapshotInputs } from '@/lib/loadScenarioSnapshot'
+import type { LoadedScenario, ScenarioSnapshotInputs } from '@/lib/calculator/calculatorTypes'
 
 type MyScenariosButtonProps = {
    loadedScenario: LoadedScenario | null
@@ -21,12 +20,7 @@ export function MyScenariosButton({ loadedScenario, onLoad }: MyScenariosButtonP
    return (
       <>
          <TextButton onClick={() => setOpen(true)}>Moje scenáre</TextButton>
-         <MyScenariosDialog
-            open={open}
-            loadedScenarioId={loadedScenario?.id ?? null}
-            onClose={() => setOpen(false)}
-            onLoad={onLoad}
-         />
+         <MyScenariosDialog open={open} loadedScenarioId={loadedScenario?.id ?? null} onClose={() => setOpen(false)} onLoad={onLoad} />
       </>
    )
 }

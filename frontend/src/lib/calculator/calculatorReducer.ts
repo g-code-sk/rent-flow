@@ -1,52 +1,31 @@
 import {
-   createEmptyCalculatorForm,
+   getEmptyCalculatorFormValues,
    getDemoActiveExpenseIds,
-   setupCalculatorForm,
-   setupYearlyCounts,
-   type FormValues,
-   type FormYearlyCounts,
-} from '@/lib/calculator'
-import { loadCalculatorDraft } from '@/lib/calculatorDraft'
+   getDefaultCalculatorFormValues,
+   getDefaultYearlyCountValuess,
+} from '@/lib/calculator/calculatorFormService'
 import { expenses, type Expense } from '@/lib/expenses'
-import { loadScenarioSnapshot, type ScenarioSnapshotInputs } from '@/lib/loadScenarioSnapshot'
+import { loadScenarioSnapshot } from '@/lib/loadScenarioSnapshot'
+import type { CalculatorState, CalculatorStateLocalStorage, LoadedScenario, ScenarioSnapshotInputs } from './calculatorTypes'
 
-export type LoadedScenario = {
-   id: string
-   name: string
-   propertyId: string
-   propertyName: string
-}
-
-export type CalculatorState = {
-   formValues: FormValues
-   formYearlyCounts: FormYearlyCounts
-   activeExpenseIds: string[]
-   taxDetailsOpen: boolean
-   loadedScenario: LoadedScenario | null
-}
-
-export type CalculatorAction =
+type CalculatorAction =
    | { type: 'setValue'; id: string; value: number }
    | { type: 'setYearlyCount'; id: string; value: number }
    | { type: 'addExpense'; id: string }
    | { type: 'removeExpense'; id: string }
    | { type: 'loadDemo' }
+   | { type: 'loadFromLocalStorage', state: CalculatorStateLocalStorage | null }
    | { type: 'reset' }
    | { type: 'setTaxDetailsOpen'; open: boolean }
    | { type: 'loadScenario'; snapshot: ScenarioSnapshotInputs; scenario: LoadedScenario }
 
 export function createInitialCalculatorState(catalog: Expense[] = expenses): CalculatorState {
-   const draft = loadCalculatorDraft(catalog)
-   if (draft) {
-      return { ...draft, loadedScenario: null }
-   }
-
    return {
-      formValues: createEmptyCalculatorForm(catalog),
-      formYearlyCounts: setupYearlyCounts(catalog),
+      formValues: getEmptyCalculatorFormValues(catalog),
+      formYearlyCounts: getDefaultYearlyCountValuess(catalog),
       activeExpenseIds: [],
       taxDetailsOpen: false,
-      loadedScenario: null,
+      currentScenario: null,
    }
 }
 
@@ -70,25 +49,40 @@ export function calculatorReducer(state: CalculatorState, action: CalculatorActi
          }
       case 'loadDemo':
          return {
-            formValues: setupCalculatorForm(expenses),
-            formYearlyCounts: setupYearlyCounts(expenses),
+            ...state,
+            formValues: getDefaultCalculatorFormValues(expenses),
+            formYearlyCounts: getDefaultYearlyCountValuess(expenses),
             activeExpenseIds: getDemoActiveExpenseIds(expenses),
             taxDetailsOpen: true,
-            loadedScenario: null,
+            currentScenario: null,
+         }
+      case 'loadFromLocalStorage':
+         if (!action.state) {
+            return state
+         }
+
+         return {
+            ...state,
+            formValues: action.state.formValues,
+            formYearlyCounts: action.state.formYearlyCounts,
+            activeExpenseIds: action.state.activeExpenseIds,
+            taxDetailsOpen: action.state.taxDetailsOpen,
+            currentScenario: null,
          }
       case 'reset':
          return {
-            formValues: createEmptyCalculatorForm(expenses),
-            formYearlyCounts: setupYearlyCounts(expenses),
+            ...state,
+            formValues: getEmptyCalculatorFormValues(expenses),
+            formYearlyCounts: getDefaultYearlyCountValuess(expenses),
             activeExpenseIds: [],
             taxDetailsOpen: false,
-            loadedScenario: null,
+            currentScenario: null,
          }
       case 'loadScenario':
          return {
             ...state,
             ...loadScenarioSnapshot(action.snapshot, expenses),
-            loadedScenario: action.scenario,
+            currentScenario: action.scenario,
          }
       case 'setTaxDetailsOpen':
          return { ...state, taxDetailsOpen: action.open }

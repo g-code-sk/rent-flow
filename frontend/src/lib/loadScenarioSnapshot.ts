@@ -1,18 +1,13 @@
-import { createEmptyCalculatorForm, setupYearlyCounts, type FormValues, type FormYearlyCounts } from '@/lib/calculator'
+import { getEmptyCalculatorFormValues, getDefaultYearlyCountValuess } from '@/lib/calculator/calculatorFormService'
+import type { CalculatorFormValues, CalculatorFormYearlyCountValuess, ScenarioSnapshotInputs } from '@/lib/calculator/calculatorTypes'
 import type { Expense } from '@/lib/expenses'
 
 const MAX_AMOUNT = 1_000_000_000
 const MAX_YEARLY_COUNT = 366
 
-export type ScenarioSnapshotInputs = {
-   formValues: Record<string, number>
-   formYearlyCounts: Record<string, number>
-   activeExpenseIds: string[]
-}
-
-export type LoadedCalculatorInputs = {
-   formValues: FormValues
-   formYearlyCounts: FormYearlyCounts
+type LoadedCalculatorInputs = {
+   formValues: CalculatorFormValues
+   formYearlyCounts: CalculatorFormYearlyCountValuess
    activeExpenseIds: string[]
 }
 
@@ -25,8 +20,8 @@ function yearlyCount(value: unknown): number | null {
 }
 
 export function loadScenarioSnapshot(snapshot: ScenarioSnapshotInputs, catalog: Expense[]): LoadedCalculatorInputs {
-   const formValues = createEmptyCalculatorForm(catalog)
-   const formYearlyCounts = setupYearlyCounts(catalog)
+   const formValues = getEmptyCalculatorFormValues(catalog)
+   const formYearlyCounts = getDefaultYearlyCountValuess(catalog)
    const rent = finiteAmount(snapshot.formValues.rentMonthly)
    if (rent !== null) {
       formValues.rentMonthly = rent

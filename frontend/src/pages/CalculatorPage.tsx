@@ -11,6 +11,10 @@ import { SparklesIcon } from '@/components/ui/icons/SparklesIcon'
 import { Card } from '@/components/ui/Card'
 import { TextButton } from '@/components/ui/TextButton'
 import { useCalculator } from '@/hooks/useCalculator'
+import { useEffect, useRef } from 'react'
+import { calculatorLocalStorageService } from '@/lib/calculator/calculatorLocalStorageService'
+
+const DELAY_MS = 3000
 
 export function CalculatorPage() {
    const {
@@ -26,11 +30,37 @@ export function CalculatorPage() {
       addExpense,
       removeExpense,
       loadDemo,
+      loadFromLocalStorage,
       resetCalculator,
       loadedScenario,
       loadScenario,
       setTaxDetailsOpen,
    } = useCalculator()
+
+   const isInitialLoadRef = useRef(true)
+
+   useEffect(() => {
+      if (isInitialLoadRef.current) {
+         isInitialLoadRef.current = false
+         return
+      }
+
+      const timeout = setTimeout(() => {
+         calculatorLocalStorageService.save({ formValues, formYearlyCounts, activeExpenseIds, taxDetailsOpen })
+      }, DELAY_MS)
+
+      return () => clearTimeout(timeout)
+   }, [formValues, formYearlyCounts, activeExpenseIds, taxDetailsOpen])
+
+   useEffect(() => {
+      const stateFromLocalStorage = calculatorLocalStorageService.get()
+      loadFromLocalStorage(stateFromLocalStorage)
+   }, [])
+
+   function handleResetCalculator() {
+      resetCalculator()
+      calculatorLocalStorageService.clear()
+   }
 
    return (
       <div className="w-full">
@@ -42,7 +72,7 @@ export function CalculatorPage() {
                   Načítať ukážku
                </TextButton>
                {hasStarted ? (
-                  <TextButton color="red" icon={<ResetIcon />} onClick={resetCalculator}>
+                  <TextButton color="red" icon={<ResetIcon />} onClick={handleResetCalculator}>
                      Vymazať a začať znova
                   </TextButton>
                ) : null}
@@ -104,7 +134,7 @@ export function CalculatorPage() {
                            <p className="text-[11px] font-medium uppercase tracking-wider text-stone-400">Katalóg</p>
                            <ul className="mt-2 divide-y divide-stone-200/80">
                               {catalogExpenses.map(expense => (
-                                 <ExpenseCatalogRow key={expense.id} expense={expense} onAdd={added => addExpense(added.id)} />
+                                 <ExpenseCatalogRow key={expense.id} expense={expense} onAdd={expense => addExpense(expense.id)} />
                               ))}
                            </ul>
                         </div>

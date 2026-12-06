@@ -1,19 +1,25 @@
-import { ExpenseType, type Expense } from './expenses'
+import { ExpenseType, type Expense } from '../expenses'
+import type { CalculatorFormValues, CalculatorFormYearlyCountValuess } from './calculatorTypes'
 
 export const MONTHS_PER_YEAR = 12
 export const TAX_ALLOWANCE = 500
 export const INCOME_TAX_RATE = 0.19
 export const HEALTH_INSURANCE_RATE = 0.15
 
-export type FormValues = {
-   rentMonthly: number
-} & Record<string, number>
+type FormSummary = Record<string, number>
 
-export type FormYearlyCounts = Record<string, number>
-export type FormSummary = Record<string, number>
+export const calculatorFormService = {
+   getEmptyCalculatorFormValues,
+   getDefaultCalculatorFormValues,
+   getDemoActiveExpenseIds,
+   calculateSummary,
+   getDefaultYearlyCountValuess,
+   calculateMonthlyAmount,
+   getInputUnit,
+}
 
-export function createEmptyCalculatorForm(expenses: Expense[]): FormValues {
-   const form: FormValues = {
+export function getEmptyCalculatorFormValues(expenses: Expense[]): CalculatorFormValues {
+   const form: CalculatorFormValues = {
       rentMonthly: 0,
    }
 
@@ -24,8 +30,8 @@ export function createEmptyCalculatorForm(expenses: Expense[]): FormValues {
    return form
 }
 
-export function setupCalculatorForm(expenses: Expense[]): FormValues {
-   const form: FormValues = {
+export function getDefaultCalculatorFormValues(expenses: Expense[]): CalculatorFormValues {
+   const form: CalculatorFormValues = {
       rentMonthly: 750,
    }
 
@@ -40,7 +46,7 @@ export function getDemoActiveExpenseIds(expenses: Expense[]): string[] {
    return expenses.filter(expense => expense.defaultValue > 0).map(expense => expense.id)
 }
 
-export function calculateSummary(formValues: FormValues, yearlyCounts: FormYearlyCounts, expenses: Expense[]) {
+export function calculateSummary(formValues: CalculatorFormValues, yearlyCounts: CalculatorFormYearlyCountValuess, expenses: Expense[]) {
    const summary: FormSummary = {}
 
    expenses.forEach(expense => {
@@ -50,8 +56,8 @@ export function calculateSummary(formValues: FormValues, yearlyCounts: FormYearl
    return summary
 }
 
-export function setupYearlyCounts(expenses: Expense[]) {
-   const yearlyCounts: FormYearlyCounts = {}
+export function getDefaultYearlyCountValuess(expenses: Expense[]): CalculatorFormYearlyCountValuess {
+   const yearlyCounts: CalculatorFormYearlyCountValuess = {}
 
    expenses.forEach(expense => {
       yearlyCounts[expense.id] = 1

@@ -1,7 +1,7 @@
 import { TrashIcon } from '@/components/ui/icons/TrashIcon'
 import { Input } from '@/components/ui/Input'
 import { TextButton } from '@/components/ui/TextButton'
-import { calculateMonthlyAmount, getInputUnit, MONTHS_PER_YEAR } from '@/lib/calculator'
+import { calculateMonthlyAmount, getInputUnit, MONTHS_PER_YEAR } from '@/lib/calculator/calculatorFormService'
 import { ExpenseType, type Expense } from '@/lib/expenses'
 import { formatEur, parseAmount } from '@/lib/utils'
 

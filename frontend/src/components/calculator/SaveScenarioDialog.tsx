@@ -7,7 +7,7 @@ import { Select } from '@/components/ui/Select'
 import { Button } from '@/components/ui/Button'
 import { getFieldErrorMessage, fetchAsJson, postJson, readFieldErrors } from '@/lib/api'
 import { notify } from '@/lib/notify'
-import type { FormValues, FormYearlyCounts } from '@/lib/calculator'
+import type { CalculatorFormValues, CalculatorFormYearlyCountValuess } from '@/lib/calculator/calculatorTypes'
 
 const propertyNamePlaceholder = 'napr. Bratislava – Ružinov'
 const propertyNameHint = 'Mesto, mestská časť alebo vlastný názov bytu'
@@ -34,8 +34,8 @@ type SaveScenarioResponse = {
 
 type SaveScenarioDialogProps = {
    open: boolean
-   formValues: FormValues
-   formYearlyCounts: FormYearlyCounts
+   formValues: CalculatorFormValues
+   formYearlyCounts: CalculatorFormYearlyCountValuess
    activeExpenseIds: string[]
    onClose: () => void
 }
