@@ -85,9 +85,9 @@ All `rules` loaded by `rule_version` + `tax_year`.
 ## API shape (REST, indicative)
 
 - `POST /api/auth/sign-up/email` (better-auth). Sign-in, sign-out, and the current session use the same `/api/auth` handler. See [ADR 0001](./adr/0001-better-auth.md).
-- `GET /api/properties` — signed-in User’s Properties, most recently used first
+- `GET /api/properties` — signed-in User’s Properties, most recently used first, each with its Scenarios (name, created date, and input snapshot)
 - `POST /api/scenarios` — save a Scenario under a new `propertyName` or an existing `propertyId`
-- Later: `GET/POST /api/properties/:id/scenarios` for loading and editing saved Scenarios
+- Later: update and delete for a saved Scenario
 - `POST /api/calculate` (stateless OK for anonymous; optional save if authed)
 - Phase 2: `GET/POST /api/properties/:id/income`, `.../expenses`
 - Phase 3: `GET /api/properties/:id/reports/:year`

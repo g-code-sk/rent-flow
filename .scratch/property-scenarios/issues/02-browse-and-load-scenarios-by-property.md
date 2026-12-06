@@ -4,11 +4,11 @@
 
 **Blocked by:** 01: Save a new Scenario under a new or existing Property
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Authenticated API returns the signed-in `User`'s `Properties` with their `Scenarios` (and individual `Scenario` snapshot data), scoped strictly to the `User`
-- [ ] Calculator page provides a "Moje scenáre" panel/drawer displaying `Properties` and their `Scenarios` with names and dates (no cached summary figures or comparison table)
-- [ ] Clicking a saved `Scenario` loads its `formValues`, `formYearlyCounts`, and `activeExpenseIds` into the calculator and recomputes all outputs
-- [ ] Loading a `Scenario` marks it as the active loaded scenario in the calculator UI
-- [ ] Empty state is handled cleanly when a `User` has no saved `Properties` or `Scenarios` yet
-- [ ] Automated tests verify listing, ownership isolation, and loading a saved snapshot back into calculator state
+- [x] Authenticated API returns the signed-in `User`'s `Properties` with their `Scenarios` (and individual `Scenario` snapshot data), scoped strictly to the `User`
+- [x] Calculator page provides a "Moje scenáre" panel/drawer displaying `Properties` and their `Scenarios` with names and dates (no cached summary figures or comparison table)
+- [x] Clicking a saved `Scenario` loads its `formValues`, `formYearlyCounts`, and `activeExpenseIds` into the calculator and recomputes all outputs
+- [x] Loading a `Scenario` marks it as the active loaded scenario in the calculator UI
+- [x] Empty state is handled cleanly when a `User` has no saved `Properties` or `Scenarios` yet
+- [x] Automated tests verify listing, ownership isolation, and loading a saved snapshot back into calculator state

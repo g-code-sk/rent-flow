@@ -1,4 +1,5 @@
-import { calculatorReducer, createInitialCalculatorState } from '@/lib/calculatorReducer'
+import { calculatorReducer, createInitialCalculatorState, type LoadedScenario } from '@/lib/calculatorReducer'
+import type { ScenarioSnapshotInputs } from '@/lib/loadScenarioSnapshot'
 import { clearCalculatorDraft, saveCalculatorDraft } from '@/lib/calculatorDraft'
 import { expenses } from '@/lib/expenses'
 import { useEffect, useReducer, useRef } from 'react'
@@ -7,7 +8,7 @@ const DRAFT_SAVE_DELAY_MS = 3000
 
 export function useCalculator() {
    const [state, dispatch] = useReducer(calculatorReducer, expenses, createInitialCalculatorState)
-   const { formValues, formYearlyCounts, activeExpenseIds, taxDetailsOpen } = state
+   const { formValues, formYearlyCounts, activeExpenseIds, taxDetailsOpen, loadedScenario } = state
 
    const hasStarted = formValues.rentMonthly > 0 || activeExpenseIds.length > 0
 
@@ -39,6 +40,10 @@ export function useCalculator() {
 
    function loadDemo() {
       dispatch({ type: 'loadDemo' })
+   }
+
+   function loadScenario(snapshot: ScenarioSnapshotInputs, scenario: LoadedScenario) {
+      dispatch({ type: 'loadScenario', snapshot, scenario })
    }
 
    function resetCalculator() {
@@ -129,6 +134,7 @@ export function useCalculator() {
       formYearlyCounts,
       activeExpenseIds,
       taxDetailsOpen,
+      loadedScenario,
       hasStarted,
       activeExpenses,
       catalogExpenses,
@@ -137,6 +143,7 @@ export function useCalculator() {
       addExpense,
       removeExpense,
       loadDemo,
+      loadScenario,
       resetCalculator,
       setTaxDetailsOpen,
    }

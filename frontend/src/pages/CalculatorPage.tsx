@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CalculatorSummary } from '@/components/calculator/CalculatorSummary'
+import { MyScenariosButton } from '@/components/calculator/MyScenariosButton'
 import { SaveScenarioButton } from '@/components/calculator/SaveScenarioButton'
 import { NewsSignUpCard } from '@/components/engagement/NewsSignUpCard'
 import { ExpenseCatalogRow } from '@/components/calculator/ExpenseCatalogRow'
@@ -26,6 +27,8 @@ export function CalculatorPage() {
       removeExpense,
       loadDemo,
       resetCalculator,
+      loadedScenario,
+      loadScenario,
       setTaxDetailsOpen,
    } = useCalculator()
 
@@ -44,7 +47,15 @@ export function CalculatorPage() {
                   </TextButton>
                ) : null}
                <SaveScenarioButton formValues={formValues} formYearlyCounts={formYearlyCounts} activeExpenseIds={activeExpenseIds} />
+               <MyScenariosButton loadedScenario={loadedScenario} onLoad={loadScenario} />
             </div>
+            {loadedScenario ? (
+               <p className="mt-3 text-sm text-stone-700">
+                  Načítaný scenár: <span className="font-medium text-stone-900">{loadedScenario.name}</span>
+                  {' · '}
+                  {loadedScenario.propertyName}
+               </p>
+            ) : null}
             <p className="mt-1.5 text-xs text-stone-500">Ukážkové čísla - ilustrácia</p>
          </div>
 

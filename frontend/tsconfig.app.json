@@ -29,5 +29,6 @@
       "erasableSyntaxOnly": false,
       "noFallthroughCasesInSwitch": true
    },
-   "include": ["src", "../src/schemas"]
+   "include": ["src", "../src/schemas"],
+   "exclude": ["src/**/*.spec.ts"]
 }

@@ -236,6 +236,42 @@ describe('Properties & Scenarios (e2e)', () => {
     expect(listed.body).toEqual({ properties: [] });
   });
 
+  it("lists a user's properties with scenario names, dates, and snapshots, and hides them from other users", async () => {
+    const owner = await signUp('browse-owner');
+    const stranger = await signUp('browse-stranger');
+    const older = await saveNew(owner.cookie, 'Byt Ružinov', 'Starší scenár');
+    await delay(20);
+
+    const newerSnapshot = {
+      ...snapshot,
+      formValues: { rentMonthly: 900, vacancyReservePercent: 5 },
+    };
+    const newer = await request(app.getHttpServer())
+      .post('/api/scenarios')
+      .set('Cookie', owner.cookie)
+      .send({
+        name: 'Novší scenár',
+        propertyId: older.property.id,
+        snapshot: newerSnapshot,
+      });
+    expect(newer.status).toBe(201);
+
+    const listed = await request(app.getHttpServer()).get('/api/properties').set('Cookie', owner.cookie);
+    expect(listed.status).toBe(200);
+    expect(listed.body.properties).toHaveLength(1);
+
+    const property = listed.body.properties[0];
+    expect(property).toMatchObject({ id: older.property.id, name: 'Byt Ružinov' });
+    expect(property.scenarios.map((scenario: { name: string }) => scenario.name)).toEqual(['Novší scenár', 'Starší scenár']);
+    expect(property.scenarios[0].snapshot).toEqual(newerSnapshot);
+    expect(property.scenarios[1].snapshot).toEqual(snapshot);
+    expect(property.scenarios[0]).not.toHaveProperty('summary');
+    expect(new Date(property.scenarios[0].createdAt).getTime()).toBeGreaterThan(new Date(property.scenarios[1].createdAt).getTime());
+
+    const hidden = await request(app.getHttpServer()).get('/api/properties').set('Cookie', stranger.cookie);
+    expect(hidden.body).toEqual({ properties: [] });
+  });
+
   it('creating a scenario without a session is rejected', async () => {
     const response = await request(app.getHttpServer())
       .post('/api/scenarios')

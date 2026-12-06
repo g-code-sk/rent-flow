@@ -19,7 +19,10 @@ const swcConfig = {
 module.exports = {
   moduleFileExtensions: ['js', 'mjs', 'json', 'ts'],
   rootDir: '.',
-  testMatch: ['<rootDir>/src/**/*.spec.ts'],
+  testMatch: ['<rootDir>/src/**/*.spec.ts', '<rootDir>/frontend/src/**/*.spec.ts'],
+  moduleNameMapper: {
+    '^@/(.*)$': '<rootDir>/frontend/src/$1',
+  },
   transform: {
     '^.+\\.ts$': ['@swc/jest', swcConfig],
     '^.+\\.(js|mjs)$': [

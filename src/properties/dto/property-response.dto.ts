@@ -1,9 +1,17 @@
 import { ScenarioSnapshotDto } from './scenario-snapshot.dto';
 
+export class ListedScenarioDto {
+  id!: string;
+  name!: string;
+  createdAt!: Date;
+  snapshot!: ScenarioSnapshotDto;
+}
+
 export class PropertySummaryDto {
   id!: string;
   name!: string;
   updatedAt!: Date;
+  scenarios!: ListedScenarioDto[];
 }
 
 export class ListPropertiesResponseDto {

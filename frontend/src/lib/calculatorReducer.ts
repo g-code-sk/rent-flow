@@ -8,12 +8,21 @@ import {
 } from '@/lib/calculator'
 import { loadCalculatorDraft } from '@/lib/calculatorDraft'
 import { expenses, type Expense } from '@/lib/expenses'
+import { loadScenarioSnapshot, type ScenarioSnapshotInputs } from '@/lib/loadScenarioSnapshot'
+
+export type LoadedScenario = {
+   id: string
+   name: string
+   propertyId: string
+   propertyName: string
+}
 
 export type CalculatorState = {
    formValues: FormValues
    formYearlyCounts: FormYearlyCounts
    activeExpenseIds: string[]
    taxDetailsOpen: boolean
+   loadedScenario: LoadedScenario | null
 }
 
 export type CalculatorAction =
@@ -24,11 +33,12 @@ export type CalculatorAction =
    | { type: 'loadDemo' }
    | { type: 'reset' }
    | { type: 'setTaxDetailsOpen'; open: boolean }
+   | { type: 'loadScenario'; snapshot: ScenarioSnapshotInputs; scenario: LoadedScenario }
 
 export function createInitialCalculatorState(catalog: Expense[] = expenses): CalculatorState {
    const draft = loadCalculatorDraft(catalog)
    if (draft) {
-      return draft
+      return { ...draft, loadedScenario: null }
    }
 
    return {
@@ -36,6 +46,7 @@ export function createInitialCalculatorState(catalog: Expense[] = expenses): Cal
       formYearlyCounts: setupYearlyCounts(catalog),
       activeExpenseIds: [],
       taxDetailsOpen: false,
+      loadedScenario: null,
    }
 }
 
@@ -63,6 +74,7 @@ export function calculatorReducer(state: CalculatorState, action: CalculatorActi
             formYearlyCounts: setupYearlyCounts(expenses),
             activeExpenseIds: getDemoActiveExpenseIds(expenses),
             taxDetailsOpen: true,
+            loadedScenario: null,
          }
       case 'reset':
          return {
@@ -70,6 +82,13 @@ export function calculatorReducer(state: CalculatorState, action: CalculatorActi
             formYearlyCounts: setupYearlyCounts(expenses),
             activeExpenseIds: [],
             taxDetailsOpen: false,
+            loadedScenario: null,
+         }
+      case 'loadScenario':
+         return {
+            ...state,
+            ...loadScenarioSnapshot(action.snapshot, expenses),
+            loadedScenario: action.scenario,
          }
       case 'setTaxDetailsOpen':
          return { ...state, taxDetailsOpen: action.open }
