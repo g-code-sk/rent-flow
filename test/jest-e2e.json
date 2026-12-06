@@ -1,0 +1,28 @@
+{
+  "moduleFileExtensions": ["js", "mjs", "json", "ts"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "transform": {
+    "^.+\\.ts$": [
+      "@swc/jest",
+      {
+        "jsc": {
+          "parser": { "syntax": "typescript", "decorators": true },
+          "transform": { "legacyDecorator": true, "decoratorMetadata": true },
+          "target": "es2022"
+        },
+        "module": { "type": "commonjs" }
+      }
+    ],
+    "^.+\\.(js|mjs)$": [
+      "@swc/jest",
+      {
+        "jsc": { "parser": { "syntax": "ecmascript" }, "target": "es2022" },
+        "module": { "type": "commonjs" }
+      }
+    ]
+  },
+  "transformIgnorePatterns": [],
+  "setupFiles": ["dotenv/config"]
+}
