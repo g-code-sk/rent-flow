@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { toast } from 'sonner'
 
-const SHORT_DURATION_MS = 5000
-const LONG_DURATION_MS = 8000
+const SHORT_DURATION_MS = 10000
+const LONG_DURATION_MS = 13000
 
 export const notify = {
    info(message: ReactNode) {
