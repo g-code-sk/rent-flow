@@ -1,0 +1,10 @@
+---
+description: In this repo, /implement leaves changes uncommitted; /commit is how a commit happens
+alwaysApply: true
+---
+
+# Implement and commit
+
+In this repo, `/implement` finishes with the changes in the working tree. It does not stage or commit, even on a feature branch.
+
+`/commit` is how a commit happens. Follow that skill, including its protected-branch check.
